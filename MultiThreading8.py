@@ -1,0 +1,38 @@
+import time
+import threading
+
+def SumEven(No):     
+    Sum = 0
+
+    for i in range(2,No,2):
+        Sum = Sum + i
+
+    print("Summasion of even is:",Sum)
+
+
+def SumOdd(No):      
+    Sum = 0
+
+    for i in range(1,No,2):
+        Sum = Sum + i
+
+    print("Summasion of odd is:",Sum)
+ 
+
+def main():
+
+    Start_Time = time.perf_counter()
+
+    t1 = threading.Thread(target=SumEven,args=(100000000,))
+    t2 = threading.Thread(target=SumOdd,args=(100000000,))
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
+    
+    End_Time = time.perf_counter()
+
+    print(f"Time Required is : { End_Time - Start_Time:.5f} in Seconds.")
+
+if __name__ == "__main__":
+    main()
